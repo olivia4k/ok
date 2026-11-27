@@ -1,0 +1,7 @@
+# Keep the original .html URLs working unchanged (html_handling: none),
+# while also supporting the clean URLs used in the site navigation.
+/ /index.html 200
+/realizacje/ /realizacje 301
+/realizacje /realizacje/index.html 200
+/architekt-wnetrz-torun /architekt-wnetrz-torun.html 200
+/prywatnosc /prywatnosc.html 200

@@ -87,7 +87,8 @@ export function Hero({ introDone }: { introDone: boolean }) {
         </div>
         <p className="max-w-md text-sm font-light leading-relaxed text-warm-slate/90">
           Projektowanie wnętrz mieszkalnych i komercyjnych — od koncepcji i
-          dokumentacji po nadzór nad realizacją. Toruń i okolice.
+          dokumentacji po nadzór nad realizacją. Toruń, Warszawa i cała Polska —
+          również zdalnie.
         </p>
       </div>
     </section>

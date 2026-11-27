@@ -7,6 +7,7 @@ React + TypeScript + Vite + Tailwind CSS — portfolio zbudowane na podstawie `c
 ## Lokalny podgląd
 
 ```bash
+nvm use        # Node.js 22 (wymagane przez Wrangler)
 npm install
 npm run dev
 ```
@@ -23,17 +24,42 @@ Wynik trafia do katalogu `dist/`.
 
 ---
 
-## Deploy na DigitalOcean App Platform
+## Deploy na Cloudflare (Workers + static assets)
 
-1. Wrzuć projekt do repozytorium GitHub.
-2. W DigitalOcean wejdź w **Apps → Create App → GitHub** i wybierz repo.
-3. Wybierz typ komponentu **Static Site**.
-4. Ustaw:
-   - **Build command:** `npm run build`
-   - **Output directory:** `dist`
-5. Kliknij **Next → Deploy**.
+Strona jest hostowana na Cloudflare jako statyczne assety Workera.
+Konfiguracja znajduje się w `wrangler.jsonc`.
 
-Każdy push do gałęzi main będzie automatycznie przebudowywał stronę.
+```bash
+nvm use
+npm install
+npx wrangler login   # logowanie przez przeglądarkę (tylko raz)
+npm run deploy       # build + wrangler deploy
+```
+
+Po pierwszym deployu adres `https://bylsobieprojekt.<subdomena>.workers.dev`
+pojawi się w outputcie. Podgląd lokalny na silniku Cloudflare:
+
+```bash
+npm run cf:preview
+```
+
+### Domena
+
+Domenę `bylsobieprojekt.pl` można podpiąć w panelu Cloudflare:
+**Workers & Pages → bylsopieprojekt → Settings → Domains & Routes → Add custom domain**.
+Wymaga to przeniesienia strefy DNS do Cloudflare (zmiana nameserverów u rejestratora).
+
+### Cloudflare Web Analytics
+
+Analityka nie wymaga plików cookie ani banera zgody. Po wdrożeniu:
+
+1. Wejdź na [Cloudflare Dashboard → Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics).
+2. Wybierz **Add a site** i podaj `bylsobieprojekt.pl` (albo adres `*.workers.dev`).
+3. Skopiuj token z wygenerowanego snippetu i wklej go do `index.html` w miejscu
+   oznaczonym komentarzem `Cloudflare Web Analytics`.
+
+Gdy domena będzie obsługiwana przez Cloudflare (proxied), analitykę można
+włączyć automatycznie w panelu — bez wstawiania skryptu na stronie.
 
 ---
 

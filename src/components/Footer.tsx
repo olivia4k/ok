@@ -26,7 +26,7 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center gap-6">
             <a
-              href="/realizacje/"
+              href="/realizacje"
               className="micro-caps text-warm-slate hover:text-warm-ink transition-colors"
             >
               Realizacje
